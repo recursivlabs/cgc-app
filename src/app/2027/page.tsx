@@ -4,54 +4,57 @@ import InquiryForm from "@/components/InquiryForm";
 import { INQUIRIES } from "@/lib/inquiries";
 import { EVENTS, HERO_IMAGE } from "@/lib/events";
 import { currentTheme, themeMonthName } from "@/lib/themes";
-import {
-  Sparkles,
-  MessagesSquare,
-  Mic,
-  BadgeCheck,
-  Users,
-  Video,
-  Gem,
-  GraduationCap,
-  Briefcase,
-} from "lucide-react";
+import { Search, MessagesSquare, Rocket, Users, GraduationCap, HeartHandshake } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "The next great young voices",
   description:
-    "Common Ground Campus finds young people who can hold a hard conversation and still find common ground, and makes them known.",
+    "Common Ground Campus finds young people, teaches them to hold a hard conversation, and helps them build opportunity and impact.",
   // Preview until Felisa approves the 2027 launch.
   robots: { index: false, follow: false },
 };
 
 export const revalidate = 3600;
 
-const GET = [
-  { title: "Get seen", text: "A feature on CGC channels.", Icon: Sparkles },
-  { title: "Get trained", text: "The Socratic method. Hold the hard conversations.", Icon: MessagesSquare },
-  { title: "Get a stage", text: "Common Bridge, summits, podcasts.", Icon: Mic },
-  { title: "Get a path", text: "Published, placed, and our next ambassadors.", Icon: BadgeCheck },
+const STEPS = [
+  {
+    n: "1",
+    title: "We find you",
+    text: "At a summit, on campus, or because a friend brought you.",
+    img: "/events/wvu-audience.jpg",
+    Icon: Search,
+  },
+  {
+    n: "2",
+    title: "You learn dialogue",
+    text: "The Socratic method. Steelman first. Hold a hard conversation and still find common ground.",
+    img: "/events/hero-wvu-stage.jpg",
+    Icon: MessagesSquare,
+  },
+  {
+    n: "3",
+    title: "You build your path",
+    text: "Get published, placed and paid to lead. Make an impact where you live.",
+    img: "/events/chicago-cleanup.jpg",
+    Icon: Rocket,
+  },
 ];
 
 const WINS = [
-  { big: "8", text: "Student pieces in mainstream outlets" },
+  { big: "8", text: "Pieces in mainstream outlets" },
   { big: "7×", text: "One member, published seven times" },
-  { Icon: GraduationCap, text: "Placed at Cambridge" },
-  { Icon: Briefcase, text: "Hired at the Heritage Foundation" },
-];
-
-const STEPS = [
-  { title: "Join", text: "Free. Takes a minute.", Icon: Users },
-  { title: "Show up", text: "Post a video. Join a summit. Reply well.", Icon: Video },
-  { title: "Get spotted", text: "Felisa reaches out to the standouts.", Icon: Gem },
+  { big: "Cambridge", text: "A member placed there" },
+  { big: "Heritage", text: "A member hired there" },
 ];
 
 const PROGRAMS = [
-  { name: "Bridging the Divide", text: "Structured dialogue" },
-  { name: "Bridge to Tomorrow", text: "Service projects" },
-  { name: "Bridge Works", text: "Mentorship and training" },
-  { name: "Common Bridge", text: "Monthly online summit" },
+  { name: "Bridge Works", text: "Training and mentorship", img: "/events/rollins.jpg", Icon: GraduationCap },
+  { name: "Bridging the Divide", text: "Real conversations, face to face", img: "/events/ug.jpg", Icon: MessagesSquare },
+  { name: "Common Bridge", text: "Monthly online summit", img: "/events/columbus-state.jpg", Icon: Users },
+  { name: "Bridge to Tomorrow", text: "Service projects together", img: "/events/txb.jpg", Icon: HeartHandshake },
 ];
+
+const LIGHT = "bg-[#F3F1EC] text-[#121216]";
 
 export default function NextVoices() {
   const theme = currentTheme();
@@ -60,7 +63,7 @@ export default function NextVoices() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="relative flex min-h-[86svh] items-end overflow-hidden">
+      <section className="relative flex min-h-[80svh] items-end overflow-hidden">
         <div className="hero-img">
           <img src={HERO_IMAGE} alt="Young leaders in conversation at a Common Ground Campus event" fetchPriority="high" />
         </div>
@@ -73,95 +76,79 @@ export default function NextVoices() {
             <span className="text-[var(--amber)]">young voices</span>
           </h1>
           <p className="hero-sub mt-6 max-w-xl text-lg leading-relaxed">
-            We find young people who can hold a hard conversation and still find common ground. Then we make
-            them known.
+            We find young people, teach them to hold a hard conversation, and help them build opportunity and impact.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/auth/register" className="btn btn-signal">Join free →</Link>
-            <a href="#nominate" className="btn btn-ghost">Nominate a friend</a>
+            <a href="#bring-one" className="btn btn-ghost">Bring a friend</a>
           </div>
         </div>
       </section>
 
-      {/* ── What you get ─────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-24">
-        <p className="eyebrow mb-3">Why join</p>
-        <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">What you get</h2>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {GET.map(({ title, text, Icon }) => (
-            <div key={title} className="card p-7">
-              <Icon size={30} strokeWidth={1.75} className="text-[var(--amber)]" />
-              <p className="display mt-6 text-3xl">{title}</p>
-              <p className="mt-2 leading-relaxed text-[var(--ink-dim)]">{text}</p>
-            </div>
-          ))}
+      {/* ── Find · Learn · Build ─────────────────────────── */}
+      <section className={LIGHT}>
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <p className="eyebrow mb-3 !text-[#1F6FB0]">How it works</p>
+          <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">Find. Learn. Build.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {STEPS.map(({ n, title, text, img, Icon }) => (
+              <div key={n} className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_0_#E2DFD8]">
+                <div className="relative h-48">
+                  <img src={img} alt="" className="h-full w-full object-cover" loading="lazy" />
+                  <span className="display absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--amber)] text-2xl text-[#121216]">
+                    {n}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-3">
+                    <Icon size={24} strokeWidth={2} className="text-[#1F6FB0]" />
+                    <p className="display text-3xl">{title}</p>
+                  </div>
+                  <p className="mt-3 leading-relaxed text-[#4A4A52]">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ── Proof ────────────────────────────────────────── */}
-      <section className="border-y border-[var(--line)] bg-[var(--panel)]">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <p className="eyebrow mb-3">Already happening</p>
-          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {WINS.map(({ big, Icon, text }) => (
+      <section className="bg-[var(--signal)] text-[#0B0B0E]">
+        <div className="mx-auto max-w-6xl px-5 py-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em]">Already working</p>
+          <div className="mt-6 grid grid-cols-2 gap-8 lg:grid-cols-4">
+            {WINS.map(({ big, text }) => (
               <div key={text}>
-                {big ? (
-                  <p className="display text-6xl text-[var(--amber)]">{big}</p>
-                ) : Icon ? (
-                  <Icon size={56} strokeWidth={1.5} className="text-[var(--amber)]" />
-                ) : null}
-                <p className="mt-3 text-[15px] leading-snug text-[var(--ink-dim)]">{text}</p>
+                <p className="display text-[clamp(2.4rem,5vw,3.75rem)]">{big}</p>
+                <p className="mt-2 text-[15px] leading-snug">{text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── How it works ─────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-24">
-        <p className="eyebrow mb-3">How it works</p>
-        <div className="mt-6 grid gap-10 md:grid-cols-3">
-          {STEPS.map(({ title, text, Icon }, i) => (
-            <div key={title} className="flex items-center gap-5">
-              <span
-                className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 ${
-                  i === STEPS.length - 1
-                    ? "border-[var(--amber)] text-[var(--amber)]"
-                    : "border-[var(--signal)] text-[var(--signal)]"
-                }`}
-              >
-                <Icon size={26} strokeWidth={1.75} />
-              </span>
-              <div>
-                <p className="display text-2xl">{title}</p>
-                <p className="text-[15px] text-[var(--ink-dim)]">{text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-12 flex flex-wrap gap-3">
-          <Link href="/auth/register" className="btn btn-signal">Join free →</Link>
-          <Link href="/upload" className="btn btn-ghost">Upload a video</Link>
-        </div>
-      </section>
-
-      {/* ── Programs + next up ───────────────────────────── */}
-      <section className="border-t border-[var(--line)]">
-        <div className="mx-auto max-w-6xl px-5 py-24">
-          <p className="eyebrow mb-3">Where to show up</p>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PROGRAMS.map((p) => (
-              <div key={p.name} className="border-t-4 border-[var(--signal)] pt-4">
-                <p className="display text-2xl">{p.name}</p>
-                <p className="mt-1 text-[15px] text-[var(--ink-dim)]">{p.text}</p>
+      {/* ── Programs ─────────────────────────────────────── */}
+      <section className={LIGHT}>
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <p className="eyebrow mb-3 !text-[#1F6FB0]">Four ways in</p>
+          <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">Pick where you show up</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PROGRAMS.map(({ name, text, img, Icon }) => (
+              <div key={name} className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_0_#E2DFD8]">
+                <img src={img} alt="" className="h-36 w-full object-cover" loading="lazy" />
+                <div className="p-5">
+                  <Icon size={22} strokeWidth={2} className="text-[#1F6FB0]" />
+                  <p className="display mt-3 text-2xl">{name}</p>
+                  <p className="mt-1 text-[15px] text-[#4A4A52]">{text}</p>
+                </div>
               </div>
             ))}
           </div>
           {(next || theme) && (
-            <div className="card mt-12 flex flex-wrap items-center justify-between gap-6 p-7">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-[#121216] p-7 text-[var(--ink)]">
               <div>
                 {theme && (
-                  <p className="eyebrow mb-2">
+                  <p className="eyebrow mb-2 !text-[var(--amber)]">
                     {themeMonthName(theme)} theme: {theme.title}
                   </p>
                 )}
@@ -171,24 +158,25 @@ export default function NextVoices() {
                     {next.dateLabel ? ` · ${next.dateLabel}` : ""}
                   </p>
                 )}
+                <p className="mt-2 text-[15px] text-[var(--ink-dim)]">Free and online. Bring one new person.</p>
               </div>
               {next && (
-                <Link href={`/events/${next.slug}`} className="btn btn-signal">Details →</Link>
+                <Link href={`/events/${next.slug}`} className="btn btn-signal">Save my seat →</Link>
               )}
             </div>
           )}
         </div>
       </section>
 
-      {/* ── Nominate ─────────────────────────────────────── */}
-      <section id="nominate" className="border-t border-[var(--line)] bg-[var(--panel)]">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 md:grid-cols-2">
+      {/* ── Bring one ────────────────────────────────────── */}
+      <section id="bring-one" className="border-t border-[var(--line)] bg-[var(--panel)]">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2">
           <div>
-            <p className="eyebrow mb-3">Nominate a friend</p>
-            <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">Know a great young voice?</h2>
+            <p className="eyebrow mb-3">Bring one</p>
+            <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">Know someone who should be here?</h2>
             <p className="mt-4 max-w-md leading-relaxed text-[var(--ink-dim)]">
-              Someone who listens as well as they argue. Tell us. Felisa reaches out herself, and every
-              nomination counts toward your own feature.
+              Someone who listens as well as they argue. Tell us who, and Felisa will invite them to the next
+              Common Bridge.
             </p>
           </div>
           <InquiryForm spec={INQUIRIES.diamond} context="2027 landing page" />
