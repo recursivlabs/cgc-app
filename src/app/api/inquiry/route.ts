@@ -90,6 +90,7 @@ export async function POST(req: NextRequest) {
       nominate: "Someone nominated a school",
       partner: "Someone wants to mentor or partner",
       event: "Someone asked about an event",
+      diamond: "Someone spotted a possible Diamond",
     };
 
     void notify({
