@@ -58,6 +58,15 @@ export const INQUIRIES: Record<string, InquiryKind> = {
     submit: "Reach out",
     done: "Thank you. Bridge Works runs on people who reach back. We will be in touch.",
   },
+  diamond: {
+    kind: "diamond",
+    orgLabel: "Who you're spotting (their name)",
+    locationLabel: "Where we can find them (handle or email)",
+    messageLabel: "Why them",
+    messagePlaceholder: "A conversation, a post or a moment that showed they listen as well as they argue.",
+    submit: "Send their name",
+    done: "Thank you. Felisa reads every one of these and reaches out herself.",
+  },
   event: {
     kind: "event",
     messageLabel: "Your question",
