@@ -4,54 +4,46 @@ import InquiryForm from "@/components/InquiryForm";
 import { INQUIRIES } from "@/lib/inquiries";
 import { EVENTS, HERO_IMAGE } from "@/lib/events";
 import { currentTheme, themeMonthName } from "@/lib/themes";
-import { Search, MessagesSquare, Rocket, Users, GraduationCap, HeartHandshake } from "lucide-react";
+import { MessagesSquare, Mic, DoorOpen } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "The next great young voices",
   description:
-    "Common Ground Campus finds young people, teaches them to hold a hard conversation, and helps them build opportunity and impact.",
+    "Learn to hold a hard conversation, build your own opportunities and make an impact. Join Common Ground Campus free.",
   // Preview until Felisa approves the 2027 launch.
   robots: { index: false, follow: false },
 };
 
 export const revalidate = 3600;
 
-const STEPS = [
+const REASONS = [
   {
-    n: "1",
-    title: "We find you",
-    text: "At a summit, on campus, or because a friend brought you.",
-    img: "/events/wvu-audience.jpg",
-    Icon: Search,
-  },
-  {
-    n: "2",
-    title: "You learn dialogue",
-    text: "The Socratic method. Steelman first. Hold a hard conversation and still find common ground.",
+    title: "Learn to talk to anyone",
+    text: "The Socratic method, taught by people who do it. Hold a hard conversation without losing a friend.",
     img: "/events/hero-wvu-stage.jpg",
     Icon: MessagesSquare,
+    proof: "Monthly training",
   },
   {
-    n: "3",
-    title: "You build your path",
-    text: "Get published, placed and paid to lead. Make an impact where you live.",
-    img: "/events/chicago-cleanup.jpg",
-    Icon: Rocket,
+    title: "Get a stage",
+    text: "Speak at summits, post on our channels, write for real outlets. We put your voice in front of people.",
+    img: "/events/columbus-state.jpg",
+    Icon: Mic,
+    proof: "8 pieces in mainstream outlets",
+  },
+  {
+    title: "Open doors",
+    text: "Mentors, letters, introductions. Members have been published, placed and hired.",
+    img: "/events/wvu-audience.jpg",
+    Icon: DoorOpen,
+    proof: "Cambridge · Heritage Foundation",
   },
 ];
 
-const WINS = [
-  { big: "8", text: "Pieces in mainstream outlets" },
-  { big: "7×", text: "One member, published seven times" },
-  { big: "Cambridge", text: "A member placed there" },
-  { big: "Heritage", text: "A member hired there" },
-];
-
-const PROGRAMS = [
-  { name: "Bridge Works", text: "Training and mentorship", img: "/events/rollins.jpg", Icon: GraduationCap },
-  { name: "Bridging the Divide", text: "Real conversations, face to face", img: "/events/ug.jpg", Icon: MessagesSquare },
-  { name: "Common Bridge", text: "Monthly online summit", img: "/events/columbus-state.jpg", Icon: Users },
-  { name: "Bridge to Tomorrow", text: "Service projects together", img: "/events/txb.jpg", Icon: HeartHandshake },
+const START = [
+  { n: "1", title: "Join free", text: "Takes a minute." },
+  { n: "2", title: "Come to Common Bridge", text: "Our monthly online summit." },
+  { n: "3", title: "Bring one friend", text: "Every guest grows the community." },
 ];
 
 const LIGHT = "bg-[#F3F1EC] text-[#121216]";
@@ -76,35 +68,46 @@ export default function NextVoices() {
             <span className="text-[var(--amber)]">young voices</span>
           </h1>
           <p className="hero-sub mt-6 max-w-xl text-lg leading-relaxed">
-            We find young people, teach them to hold a hard conversation, and help them build opportunity and impact.
+            Learn to hold a hard conversation. Build your own opportunities. Make an impact.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/auth/register" className="btn btn-signal">Join free →</Link>
-            <a href="#bring-one" className="btn btn-ghost">Bring a friend</a>
+            <a href="#why" className="btn btn-ghost">Why join</a>
           </div>
         </div>
       </section>
 
-      {/* ── Find · Learn · Build ─────────────────────────── */}
+      {/* ── The problem ──────────────────────────────────── */}
       <section className={LIGHT}>
+        <div className="mx-auto max-w-4xl px-5 py-20 text-center">
+          <p className="display text-[clamp(2.2rem,6vw,4.5rem)]">
+            Everyone is talking.
+            <br />
+            <span className="text-[#1F6FB0]">Almost no one is listening.</span>
+          </p>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#4A4A52]">
+            The people who can disagree and still find common ground are rare. They get trusted, heard and
+            hired. We find them young and help them grow.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Why join ─────────────────────────────────────── */}
+      <section id="why" className={`${LIGHT} border-t border-[#E2DFD8]`}>
         <div className="mx-auto max-w-6xl px-5 py-20">
-          <p className="eyebrow mb-3 !text-[#1F6FB0]">How it works</p>
-          <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">Find. Learn. Build.</h2>
+          <p className="eyebrow mb-3 !text-[#1F6FB0]">Why join</p>
+          <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">What you get</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {STEPS.map(({ n, title, text, img, Icon }) => (
-              <div key={n} className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_0_#E2DFD8]">
-                <div className="relative h-48">
-                  <img src={img} alt="" className="h-full w-full object-cover" loading="lazy" />
-                  <span className="display absolute left-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--amber)] text-2xl text-[#121216]">
-                    {n}
-                  </span>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center gap-3">
-                    <Icon size={24} strokeWidth={2} className="text-[#1F6FB0]" />
-                    <p className="display text-3xl">{title}</p>
-                  </div>
-                  <p className="mt-3 leading-relaxed text-[#4A4A52]">{text}</p>
+            {REASONS.map(({ title, text, img, Icon, proof }) => (
+              <div key={title} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_0_#E2DFD8]">
+                <img src={img} alt="" className="h-48 w-full object-cover" loading="lazy" />
+                <div className="flex flex-1 flex-col p-6">
+                  <Icon size={28} strokeWidth={2} className="text-[#1F6FB0]" />
+                  <p className="display mt-4 text-3xl">{title}</p>
+                  <p className="mt-3 flex-1 leading-relaxed text-[#4A4A52]">{text}</p>
+                  <p className="mt-5 inline-flex self-start rounded-full bg-[#FFF1DE] px-4 py-2 text-sm font-semibold text-[#9A5A00]">
+                    {proof}
+                  </p>
                 </div>
               </div>
             ))}
@@ -112,64 +115,39 @@ export default function NextVoices() {
         </div>
       </section>
 
-      {/* ── Proof ────────────────────────────────────────── */}
+      {/* ── How to start ─────────────────────────────────── */}
       <section className="bg-[var(--signal)] text-[#0B0B0E]">
-        <div className="mx-auto max-w-6xl px-5 py-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em]">Already working</p>
-          <div className="mt-6 grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {WINS.map(({ big, text }) => (
-              <div key={text}>
-                <p className="display text-[clamp(2.4rem,5vw,3.75rem)]">{big}</p>
-                <p className="mt-2 text-[15px] leading-snug">{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Programs ─────────────────────────────────────── */}
-      <section className={LIGHT}>
         <div className="mx-auto max-w-6xl px-5 py-20">
-          <p className="eyebrow mb-3 !text-[#1F6FB0]">Four ways in</p>
-          <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">Pick where you show up</h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {PROGRAMS.map(({ name, text, img, Icon }) => (
-              <div key={name} className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_0_#E2DFD8]">
-                <img src={img} alt="" className="h-36 w-full object-cover" loading="lazy" />
-                <div className="p-5">
-                  <Icon size={22} strokeWidth={2} className="text-[#1F6FB0]" />
-                  <p className="display mt-3 text-2xl">{name}</p>
-                  <p className="mt-1 text-[15px] text-[#4A4A52]">{text}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em]">How to start</p>
+          <h2 className="display mt-3 text-[clamp(2rem,5vw,3.5rem)]">Three steps. Free.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {START.map(({ n, title, text }) => (
+              <div key={n} className="flex items-center gap-5 rounded-2xl bg-white/90 p-6">
+                <span className="display flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#121216] text-2xl text-[var(--amber)]">
+                  {n}
+                </span>
+                <div>
+                  <p className="display text-2xl">{title}</p>
+                  <p className="text-[15px] text-[#4A4A52]">{text}</p>
                 </div>
               </div>
             ))}
           </div>
-          {(next || theme) && (
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-[#121216] p-7 text-[var(--ink)]">
-              <div>
-                {theme && (
-                  <p className="eyebrow mb-2 !text-[var(--amber)]">
-                    {themeMonthName(theme)} theme: {theme.title}
-                  </p>
-                )}
-                {next && (
-                  <p className="display text-2xl">
-                    Next: {next.title}
-                    {next.dateLabel ? ` · ${next.dateLabel}` : ""}
-                  </p>
-                )}
-                <p className="mt-2 text-[15px] text-[var(--ink-dim)]">Free and online. Bring one new person.</p>
-              </div>
-              {next && (
-                <Link href={`/events/${next.slug}`} className="btn btn-signal">Save my seat →</Link>
-              )}
-            </div>
-          )}
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <Link href="/auth/register" className="btn bg-[#121216] text-[var(--ink)] hover:-translate-y-px">Join free →</Link>
+            {next && (
+              <Link href={`/events/${next.slug}`} className="font-semibold underline underline-offset-4">
+                Next: {next.title}
+                {next.dateLabel ? ` · ${next.dateLabel}` : ""}
+                {theme ? ` · ${theme.title}` : ""}
+              </Link>
+            )}
+          </div>
         </div>
       </section>
 
       {/* ── Bring one ────────────────────────────────────── */}
-      <section id="bring-one" className="border-t border-[var(--line)] bg-[var(--panel)]">
+      <section id="bring-one" className="bg-[var(--panel)]">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2">
           <div>
             <p className="eyebrow mb-3">Bring one</p>
