@@ -4,12 +4,12 @@ import InquiryForm from "@/components/InquiryForm";
 import { INQUIRIES } from "@/lib/inquiries";
 import { EVENTS, HERO_IMAGE } from "@/lib/events";
 import { currentTheme, themeMonthName } from "@/lib/themes";
-import { MessagesSquare, Mic, DoorOpen } from "lucide-react";
+import { MessagesSquare, Users, HeartHandshake } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "The next great young voices",
   description:
-    "Learn to hold a hard conversation, build your own opportunities and make an impact. Join Common Ground Campus free.",
+    "A community of young people learning to talk across the divide, and lifting each other up. Join free.",
   // Preview until Felisa approves the 2027 launch.
   robots: { index: false, follow: false },
 };
@@ -18,32 +18,20 @@ export const revalidate = 3600;
 
 const REASONS = [
   {
-    title: "Learn to talk to anyone",
-    text: "The Socratic method, taught by people who do it. Hold a hard conversation without losing a friend.",
-    img: "/events/hero-wvu-stage.jpg",
+    title: "Find your people",
+    text: "Young people across the country who want to make a difference, and can disagree without disconnecting.",
+    Icon: Users,
+  },
+  {
+    title: "Learn the skill",
+    text: "How to hold a hard conversation and still find common ground. Practiced every month, together.",
     Icon: MessagesSquare,
-    proof: "Monthly training",
   },
   {
-    title: "Get a stage",
-    text: "Speak at summits, post on our channels, write for real outlets. We put your voice in front of people.",
-    img: "/events/columbus-state.jpg",
-    Icon: Mic,
-    proof: "8 pieces in mainstream outlets",
+    title: "Get lifted up",
+    text: "We feature members, mentor them and open doors. Members have been published, placed and hired.",
+    Icon: HeartHandshake,
   },
-  {
-    title: "Open doors",
-    text: "Mentors, letters, introductions. Members have been published, placed and hired.",
-    img: "/events/wvu-audience.jpg",
-    Icon: DoorOpen,
-    proof: "Cambridge · Heritage Foundation",
-  },
-];
-
-const START = [
-  { n: "1", title: "Join free", text: "Takes a minute." },
-  { n: "2", title: "Come to Common Bridge", text: "Our monthly online summit." },
-  { n: "3", title: "Bring one friend", text: "Every guest grows the community." },
 ];
 
 const LIGHT = "bg-[#F3F1EC] text-[#121216]";
@@ -68,80 +56,88 @@ export default function NextVoices() {
             <span className="text-[var(--amber)]">young voices</span>
           </h1>
           <p className="hero-sub mt-6 max-w-xl text-lg leading-relaxed">
-            Learn to hold a hard conversation. Build your own opportunities. Make an impact.
+            A community of young people learning to talk across the divide, and lifting each other up.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/auth/register" className="btn btn-signal">Join free →</Link>
-            <a href="#why" className="btn btn-ghost">Why join</a>
+            <Link href="/auth/register" className="btn btn-signal">Join the community →</Link>
+            <a href="#common-bridge" className="btn btn-ghost">See the monthly forum</a>
           </div>
-        </div>
-      </section>
-
-      {/* ── The problem ──────────────────────────────────── */}
-      <section className={LIGHT}>
-        <div className="mx-auto max-w-4xl px-5 py-20 text-center">
-          <p className="display text-[clamp(2.2rem,6vw,4.5rem)]">
-            Everyone is talking.
-            <br />
-            <span className="text-[#1F6FB0]">Almost no one is listening.</span>
-          </p>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#4A4A52]">
-            The people who can disagree and still find common ground are rare. They get trusted, heard and
-            hired. We find them young and help them grow.
-          </p>
         </div>
       </section>
 
       {/* ── Why join ─────────────────────────────────────── */}
-      <section id="why" className={`${LIGHT} border-t border-[#E2DFD8]`}>
+      <section className={LIGHT}>
         <div className="mx-auto max-w-6xl px-5 py-20">
           <p className="eyebrow mb-3 !text-[#1F6FB0]">Why join</p>
-          <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">What you get</h2>
+          <h2 className="display text-[clamp(2rem,5vw,3.5rem)]">A community that has your back</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {REASONS.map(({ title, text, img, Icon, proof }) => (
-              <div key={title} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_0_#E2DFD8]">
-                <img src={img} alt="" className="h-48 w-full object-cover" loading="lazy" />
-                <div className="flex flex-1 flex-col p-6">
-                  <Icon size={28} strokeWidth={2} className="text-[#1F6FB0]" />
-                  <p className="display mt-4 text-3xl">{title}</p>
-                  <p className="mt-3 flex-1 leading-relaxed text-[#4A4A52]">{text}</p>
-                  <p className="mt-5 inline-flex self-start rounded-full bg-[#FFF1DE] px-4 py-2 text-sm font-semibold text-[#9A5A00]">
-                    {proof}
-                  </p>
-                </div>
+            {REASONS.map(({ title, text, Icon }) => (
+              <div key={title} className="rounded-2xl bg-white p-8 shadow-[0_2px_0_#E2DFD8]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F3FD] text-[#1F6FB0]">
+                  <Icon size={28} strokeWidth={2} />
+                </span>
+                <p className="display mt-6 text-3xl">{title}</p>
+                <p className="mt-3 leading-relaxed text-[#4A4A52]">{text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── How to start ─────────────────────────────────── */}
-      <section className="bg-[var(--signal)] text-[#0B0B0E]">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em]">How to start</p>
-          <h2 className="display mt-3 text-[clamp(2rem,5vw,3.5rem)]">Three steps. Free.</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {START.map(({ n, title, text }) => (
-              <div key={n} className="flex items-center gap-5 rounded-2xl bg-white/90 p-6">
-                <span className="display flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#121216] text-2xl text-[var(--amber)]">
-                  {n}
-                </span>
-                <div>
-                  <p className="display text-2xl">{title}</p>
-                  <p className="text-[15px] text-[#4A4A52]">{text}</p>
-                </div>
-              </div>
-            ))}
+      {/* ── Common Bridge: the monthly forum ─────────────── */}
+      <section id="common-bridge" className="bg-[var(--signal)] text-[#0B0B0E]">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em]">The heart of it</p>
+            <h2 className="display mt-3 text-[clamp(2.4rem,6vw,4.5rem)]">Common Bridge</h2>
+            <p className="mt-2 text-xl font-semibold">Our monthly forum. Online and free.</p>
+            <ul className="mt-6 space-y-3 text-lg">
+              <li className="flex gap-3"><span className="font-bold">→</span>Hear from people bridging the divide</li>
+              <li className="flex gap-3"><span className="font-bold">→</span>Practice the month's theme together</li>
+              <li className="flex gap-3"><span className="font-bold">→</span>Meet members, and bring one friend</li>
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {next ? (
+                <Link href={`/events/${next.slug}`} className="btn bg-[#121216] text-[var(--ink)] hover:-translate-y-px">
+                  Save my seat →
+                </Link>
+              ) : (
+                <Link href="/auth/register" className="btn bg-[#121216] text-[var(--ink)] hover:-translate-y-px">
+                  Join to get the invite →
+                </Link>
+              )}
+            </div>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-            <Link href="/auth/register" className="btn bg-[#121216] text-[var(--ink)] hover:-translate-y-px">Join free →</Link>
-            {next && (
-              <Link href={`/events/${next.slug}`} className="font-semibold underline underline-offset-4">
-                Next: {next.title}
-                {next.dateLabel ? ` · ${next.dateLabel}` : ""}
-                {theme ? ` · ${theme.title}` : ""}
-              </Link>
-            )}
+          <div className="overflow-hidden rounded-2xl bg-white shadow-xl">
+            <img src="/events/columbus-state.jpg" alt="Common Ground Campus members in conversation" className="h-64 w-full object-cover" loading="lazy" />
+            <div className="p-6">
+              {theme && (
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1F6FB0]">
+                  {themeMonthName(theme)} theme
+                </p>
+              )}
+              <p className="display mt-1 text-3xl">{theme ? theme.title : "Next forum"}</p>
+              {next && (
+                <p className="mt-2 text-[#4A4A52]">
+                  {next.title}
+                  {next.dateLabel ? ` · ${next.dateLabel}` : ""}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Join ─────────────────────────────────────────── */}
+      <section className={LIGHT}>
+        <div className="mx-auto max-w-3xl px-5 py-20 text-center">
+          <h2 className="display text-[clamp(2.2rem,6vw,4rem)]">Join the community</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[#4A4A52]">
+            Free. Takes a minute. You get the monthly forum invite, the theme, and a community that props you up.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/auth/register" className="btn btn-signal">Join free →</Link>
+            <a href="#bring-one" className="btn border border-[#121216] text-[#121216]">Bring a friend</a>
           </div>
         </div>
       </section>
